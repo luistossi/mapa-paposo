@@ -15,4 +15,4 @@ Mapa interactivo de lugares significativos del pueblo chango en Paposo y sus alr
 
 ## Publicación
 
-Sitio estático en Vercel, sin paso de build.
+Sitio estático en Vercel, sin paso de build: https://www.huellaschangas.cl (también https://mapa-paposo.vercel.app).

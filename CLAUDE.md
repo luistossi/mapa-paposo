@@ -27,6 +27,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 ## Publicación
 
 - Hacer `git push` a `main`. El proyecto Vercel `mapa-paposo` (equipo `luistossi-s-projects`) despliega solo en https://mapa-paposo.vercel.app.
+- Dominio propio: **huellaschangas.cl**, inscrito en NIC Chile con los nameservers de Vercel (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`); el DNS se administra en Vercel. Dirección principal: `www.huellaschangas.cl` (el dominio sin www redirige con 308).
 - El repo es privado.
 - CLI de Vercel, si hace falta: `npx vercel@65.16.0 ...`. En el PC de Luis, Node está en `C:\Program Files\nodejs`. Usar la CLI; no leer el token directamente.
 - Antes de hacer push, hacer `git fetch` y revisar `origin/main`: a veces trabajan varias sesiones a la vez.
