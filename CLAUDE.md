@@ -16,7 +16,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 ## Archivos
 
 - `index.html`: el sitio completo, con HTML, CSS y JS en un solo archivo, sin dependencias ni build. Solo carga Google Fonts (Oswald y Atkinson Hyperlegible).
-- `img/`: 143 imágenes. El código usa 128.
+- `img/`: 149 imágenes (incluye las 6 de fauna marina: lobo marino común, lobo fino, ballena jorobada, pejeperro, vieja negra y pejesapo, bajadas de Drive como miniatura de 2000 px).
   - Las rutas son relativas (`img/...`).
   - Vercel distingue mayúsculas: los nombres van en minúsculas y con la extensión exacta (`.jpg` o `.webp`).
   - Los dibujos de los niños se buscan como `img/<código en minúsculas>.jpg` (por ejemplo `dppaej8b.jpg`).
@@ -58,7 +58,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 **Coordenadas.**
 - Están en UTM 19S en **km**, como pares `E, N`, leídas a mano de los mapas «Sitios de significación cultural» (Recorrido Orilla y Recorrido Mar) de la Comunidad Loreto. Son aproximadas.
 - Al sur de Las Cañas se ubicaron según las distancias del guion.
-- Mundo: `W = { e0: 292, e1: 404, n0: 7206, n1: 7356 }` (112 × 150 km).
+- Mundo: `W = { e0: 292, e1: 404, n0: 7176, n1: 7398 }` (112 × 222 km), de Antofagasta a Taltal. Las dos ciudades son pines de referencia (`city: true` en `SIN_FICHA`, ícono `i-city`).
 - `P(E, N)` → `[x, y]` del SVG, en km. Si `flip` es verdadero, invierte ambos ejes: es la «orientación local», con el norte abajo.
 
 **Geometría.**
@@ -95,7 +95,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 
 ## Datos
 
-- `PLACES`: las 13 paradas, en orden **norte → sur**. Ese orden define `ROUTE`, el número de parada y la navegación ↑ ↓. Campos:
+- `PLACES`: las 14 paradas (incluye «Isla encantada», categoría `leyenda`, ícono `i-isla`, entre La Playita y Paposo), en orden **norte → sur**. Ese orden define `ROUTE`, el número de parada y la navegación ↑ ↓. Campos:
   - `id`, `name`, `cat`, `E`, `N`, `icon`, `media[]`, `relato[]` (párrafos);
   - opcionales: `sub`, `secciones[]` (`{ h, p[], media, cuento, autor, glosario, cita }`), `fold` (secciones como acordeón), `sabias` (clave de `SABIAS`), `dibujos`, `stories`, `explora` (chips de temas de Paposo), `temas`, `big`, `color`.
 - `TEMAS`: fichas de la caleta (escuela, muelle, posta, hito, cancha, actividades, fauna, camanchaca) y temas de apoyo:
@@ -107,7 +107,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 - `SIN_FICHA`: lugares grises sin ficha (Panul, y El Cobre y Blanco Encalada como referencias).
 - `SITIOS`: puntos de significación cultural de la Comunidad Loreto, como `[nombre, E, N]`.
 - `SABIAS`: curiosidades, ligadas a un `lugar` o a un `tema`.
-- `STORIES`: leyendas sueltas. «La isla encantada» (`ISLA_ENCANTADA`, tradición oral) sale con ilustración en Paposo (`islaenc`) y solo con texto en La Playita (`islaencTexto`).
+- `STORIES`: leyendas sueltas. «La isla encantada» (`ISLA_ENCANTADA`, tradición oral) es además una parada propia del recorrido y sale solo con texto en La Playita (`islaencTexto`).
 - `KEYS`: palabras que se destacan en burdeo la primera vez que aparecen. El formato de la clave es exacto y tiene que coincidir con los títulos:
   - `"<id>"`
   - `"<id>/<título de sección>"`
@@ -150,7 +150,7 @@ Contexto para sesiones de Claude que trabajen en este repositorio.
 No hay tests automatizados. Para revisar:
 
 - Abrir `index.html` en el navegador (funciona con `file://`).
-- Recorrer las 13 paradas con ↓ hasta llegar a «Fin del recorrido».
+- Recorrer las 14 paradas con ↓ hasta llegar a «Fin del recorrido».
 - Abrir Paposo ilustrado, tocar cada zona y girar la moneda.
 - Abrir cada tema, el norte abajo, el zoom al máximo y al mínimo, y la simbología.
 - Revisar que no haya errores en la consola ni imágenes rotas.
@@ -161,4 +161,4 @@ Se hizo con Playwright y Chrome headless, en tamaños 1400×900, 1900×1300, 256
 
 - Ficha de Panul.
 - Decidir qué hacer con `maqueta.html` y las 15 imágenes sin uso.
-- Con el zoom mínimo actual, en pantallas anchas no se ve el mapa completo de norte a sur (se ven unos 113 de los 150 km). Hay que arrastrar el mapa para llegar al paralelo 24° S.
+- Con el zoom mínimo actual, en pantallas anchas no se ve el mapa completo de norte a sur; hay que arrastrar para llegar a Antofagasta o Taltal.
